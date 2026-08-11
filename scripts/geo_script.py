@@ -48,8 +48,9 @@ users_to_write = [
 ]
 
 print(f"--- Writing data to {avro_filename} ---")
-# DatumWriter handles translation between Python dicts and Avro format
-# DataFileWriter manages the file layout (header, sync markers, blocks)
+# In Apache Avro, a datum (plural: data) is a single, self-contained instance of data that conforms to a specific Avro schema. It represents the actual content or payload being serialized into binary format or deserialized back into an object.
+# DatumWriter handles translation between Python dicts and Avro format (Serialization)
+# DataFileWriter manages the file layout (header, sync markers, blocks)(Deserialization)
 with open(avro_filename, "wb") as f:
     writer = DataFileWriter(f, DatumWriter(), parsed_schema)
     for user in users_to_write:
@@ -74,7 +75,7 @@ with open(avro_filename, "rb") as f:
     reader.close()
 
 
-
+# High-performance Python package used for reading and writing Apache Avro files. While the official Apache Python avro package is written in pure Python and runs slow, fastavro uses Cython-compiled C extensions. This allows it to parse and serilize data significantly faster.
 import fastavro
 
 with open("users.avro", "rb") as fp:
